@@ -345,5 +345,1180 @@
 
     .form-grid {
       display: grid;
+      @media (min-width: 600px) {
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+  }
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 5px;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  font-family: inherit;
+}
+
+.textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--sky);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.status-msg {
+  font-size: 0.85rem;
+  color: var(--sky);
+  margin-top: 8px;
+  min-height: 20px;
+}
+
+.log-list {
+  margin-top: 14px;
+  display: grid;
+  gap: 9px;
+}
+
+.log-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 0.88rem;
+}
+
+.log-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.log-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sky);
+}
+
+.log-item p {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.direct-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.direct-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+
+.direct-list strong {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.ai-box {
+  background: var(--card);
+  border: 1px solid var(--blue-border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.ai-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.bigo-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@keyframes bitmojiFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes bitmojiBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.15);
+  }
+}
+
+.bitmoji-stage {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: radial-gradient(circle at top, rgba(56, 189, 248, 0.28), rgba(59, 130, 246, 0.14) 60%, var(--surface));
+  border: 2px solid var(--blue-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: bitmojiFloat 2.8s ease-in-out infinite;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.bitmoji-stage svg {
+  width: 62px;
+  height: 62px;
+}
+
+.avatar-eye {
+  transform-origin: center;
+  animation: bitmojiBlink 3.6s infinite;
+}
+
+.ai-actions-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ai-status {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--sky);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.avatar-studio {
+  background: var(--surface);
+  border: 1px solid var(--blue-border);
+  border-radius: 14px;
+  padding: 13px;
+  margin-bottom: 12px;
+  display: none;
+}
+
+.avatar-studio.open {
+  display: block;
+}
+
+.studio-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--sky);
+  color: var(--sky);
+}
+
+.chat-log {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px;
+  min-height: 140px;
+  max-height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bubble {
+  padding: 10px 13px;
+  border-radius: 11px;
+  font-size: 0.9rem;
+  max-width: 92%;
+  white-space: pre-line;
+}
+
+.bubble-ai {
+  background: var(--card-hover);
+  border: 1px solid var(--border);
+  color: var(--text);
+  align-self: flex-start;
+}
+
+.bubble-user {
+  background: rgba(59, 130, 246, 0.24);
+  border: 1px solid var(--blue-border);
+  color: #eff6ff;
+  align-self: flex-end;
+}
+
+.chat-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .chat-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.policy-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+
+.policy-list {
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.policy-list strong {
+  color: var(--text);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 36px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+        </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">BGS</span>
+        <span>BGS COMPANY</span>
+      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#orders">Website Orders</a>
+        <a href="#complaints">Complaints</a>
+        <a href="#checkin">Check In</a>
+        <a href="#bigo-ai">Bigo AI</a>
+        <a href="#terms">Terms</a>
+        <a class="btn" href="#orders">Order a Website</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Web Development &amp; Digital Solutions</div>
+        <h1>Custom websites built around <span>your goals</span> and budget.</h1>
+        <p class="hero-copy">
+          BGS Company builds clean, responsive websites for businesses, founders, and creators—with straightforward scope planning, direct client check-ins, clear support for any issues, and Bigo AI on hand.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#orders">Place a Website Order</a>
+          <a class="btn btn-outline" href="#checkin">Check In With Me</a>
+          <a class="btn btn-outline" href="#complaints">Submit a Complaint</a>
+        </div>
+      </div>
+
+      <div class="container">
+        <aside class="summary-panel" aria-label="How BGS Company works">
+          <h2>How We Work</h2>
+          <ul class="summary-list">
+            <li>
+              <strong>1. Website Order &amp; Scope</strong>
+              <span>Share your site type, goals, and budget. Pricing is fair and negotiable before work starts.</span>
+            </li>
+            <li>
+              <strong>2. Upfront Kickoff &amp; Check-Ins</strong>
+              <span>Upfront payment locks your build slot, with direct check-ins as progress moves forward.</span>
+            </li>
+            <li>
+              <strong>3. Support &amp; Issue Resolution</strong>
+              <span>Existing clients can log complaints or revision requests anytime for direct follow-up.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="orders">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Website Orders</h2>
+          <p>Choose a website package below or fill out the order brief to send directly via WhatsApp or email (<strong>dchuksadophy@gmail.com</strong>).</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <span class="service-tag">PACKAGE 01</span>
+              <h3>Landing Page / Promo Site</h3>
+              <p>Single-page or focused campaign website designed to present your offer clearly and convert visitors into inquiries.</p>
+            </div>
+            <div class="service-meta">Responsive layout • Contact/order CTA • Negotiable pricing</div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-tag">PACKAGE 02</span>
+              <h3>Business / Portfolio Website</h3>
+              <p>Multi-section company or personal brand presence showcasing services, credibility, policies, and direct client channels.</p>
+            </div>
+            <div class="service-meta">Structured sections • Mobile-first • Negotiable pricing</div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <span class="service-tag">PACKAGE 03</span>
+              <h3>Custom Web Build / Storefront</h3>
+              <p>Tailored web build or catalog/booking flow shaped around your workflow, brand identity, and growth plans.</p>
+            </div>
+            <div class="service-meta">Custom scope • Milestone check-ins • Negotiable pricing</div>
+          </article>
+        </div>
+
+        <div class="box">
+          <h3>Website Order Form</h3>
+          <p class="box-sub">Fill in your project details—you can send straight to WhatsApp or open a pre-filled email to <strong>dchuksadophy@gmail.com</strong>.</p>
+
+          <form id="orderForm" class="form-grid">
+            <div class="form-row-2">
+              <div>
+                <label for="ordName">Your Name / Business</label>
+                <input id="ordName" class="input" type="text" placeholder="e.g. Apex Studio" required />
+              </div>
+              <div>
+                <label for="ordContact">Your Email or Phone</label>
+                <input id="ordContact" class="input" type="text" placeholder="you@example.com or +234..." required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div>
+                <label for="ordType">Website Type</label>
+                <select id="ordType" class="select">
+                  <option value="Landing Page / Promo Site">Landing Page / Promo Site</option>
+                  <option value="Business / Portfolio Website">Business / Portfolio Website</option>
+                  <option value="Custom Web Build / Storefront">Custom Web Build / Storefront</option>
+                </select>
+              </div>
+              <div>
+                <label for="ordBudget">Target Budget (Negotiable)</label>
+                <input id="ordBudget" class="input" type="text" placeholder="e.g. Flexible / tell me what fits" />
+              </div>
+            </div>
+
+            <div>
+              <label for="ordDetails">Project Brief &amp; Timeline</label>
+              <textarea id="ordDetails" class="textarea" placeholder="What should the website do, what pages/sections do you need, and when do you hope to launch?" required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Prepare Order Brief</button>
+              <a id="orderWaBtn" class="btn btn-secondary" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20place%20a%20website%20order." target="_blank" rel="noopener">Send Order on WhatsApp</a>
+              <a id="orderMailBtn" class="btn btn-outline" href="mailto:dchuksadophy@gmail.com?subject=BGS%20Company%20Website%20Order">Email Order to dchuksadophy@gmail.com</a>
+            </div>
+            <div id="orderStatus" class="status-msg" aria-live="polite"></div>
+          </form>
+
+          <div id="orderLog" class="log-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="complaints">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Complaints &amp; Support</h2>
+          <p>Had an issue with a build, delivery timeline, or revision? Log it here and send it directly to <strong>dchuksadophy@gmail.com</strong> or WhatsApp.</p>
+        </div>
+
+        <div class="box">
+          <h3>Submit a Complaint</h3>
+          <p class="box-sub">Include your project name and what needs attention so it can be reviewed promptly.</p>
+
+          <form id="complaintForm" class="form-grid">
+            <div class="form-row-2">
+              <div>
+                <label for="cmpName">Client Name</label>
+                <input id="cmpName" class="input" type="text" placeholder="Your name" required />
+              </div>
+              <div>
+                <label for="cmpCategory">Issue Category</label>
+                <select id="cmpCategory" class="select">
+                  <option value="Timeline / Delay">Timeline / Delay</option>
+                  <option value="Design / Layout Revision">Design / Layout Revision</option>
+                  <option value="Bug / Broken Feature">Bug / Broken Feature</option>
+                  <option value="Billing / Communication">Billing / Communication</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="cmpProject">Project / Reference (Optional)</label>
+              <input id="cmpProject" class="input" type="text" placeholder="Website name or order date" />
+            </div>
+
+            <div>
+              <label for="cmpDesc">Describe the Complaint</label>
+              <textarea id="cmpDesc" class="textarea" placeholder="Explain clearly what happened and what resolution you expect..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Log Complaint</button>
+              <a id="cmpMailBtn" class="btn btn-outline" href="mailto:dchuksadophy@gmail.com?subject=BGS%20Company%20Complaint">Send Complaint via Email</a>
+              <a id="cmpWaBtn" class="btn btn-secondary" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20need%20to%20raise%20a%20support%20complaint." target="_blank" rel="noopener">Send via WhatsApp</a>
+            </div>
+            <div id="cmpStatus" class="status-msg" aria-live="polite"></div>
+          </form>
+
+          <div id="cmpLog" class="log-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checkin">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Check In With Me</h2>
+          <p>Need a status update on an active website, want to confirm next steps, or prefer a direct message?</p>
+        </div>
+
+        <div class="portal-grid two-col">
+          <div class="box">
+            <h3>Client Check-In Form</h3>
+            <p class="box-sub">Send a quick check-in note to <strong>dchuksadophy@gmail.com</strong> or jump straight into a direct chat.</p>
+
+            <form id="checkinForm" class="form-grid">
+              <div class="form-row-2">
+                <div>
+                  <label for="chkName">Your Name</label>
+                  <input id="chkName" class="input" type="text" placeholder="Your name" required />
+                </div>
+                <div>
+                  <label for="chkTopic">Check-In Purpose</label>
+                  <select id="chkTopic" class="select">
+                    <option value="Project Status Update">Project Status Update</option>
+                    <option value="New Website Inquiry">New Website Inquiry</option>
+                    <option value="Scope / Budget Discussion">Scope / Budget Discussion</option>
+                    <option value="General Check-In">General Check-In</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="chkMsg">Message</label>
+                <textarea id="chkMsg" class="textarea" placeholder="Write your check-in message or question..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn">Save &amp; Ready Check-In</button>
+                <a id="chkMailBtn" class="btn btn-outline" href="mailto:dchuksadophy@gmail.com?subject=BGS%20Company%20Check-In">Email dchuksadophy@gmail.com</a>
+                <a id="chkWaBtn" class="btn btn-secondary" href="https://wa.me/2347076853201?text=Hi%20David%2C%20checking%20in%20with%20BGS%20Company." target="_blank" rel="noopener">WhatsApp Check-In</a>
+              </div>
+              <div id="chkStatus" class="status-msg" aria-live="polite"></div>
+            </form>
+
+            <div id="chkLog" class="log-list"></div>
+          </div>
+
+          <aside class="box">
+            <h3>Direct Company Channels</h3>
+            <p class="box-sub">Reach BGS Company directly for orders, follow-ups, and support.</p>
+            <ul class="direct-list">
+              <li>
+                <strong>Email</strong>
+                <span>dchuksadophy@gmail.com</span>
+              </li>
+              <li>
+                <strong>WhatsApp</strong>
+                <span>+234 707 685 3201</span>
+              </li>
+              <li>
+                <strong>Availability</strong>
+                <span>Local &amp; international clients • Response times vary by workload</span>
+              </li>
+            </ul>
+            <a class="btn" style="width:100%;" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20would%20like%20to%20check%20in." target="_blank" rel="noopener">Message on WhatsApp</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="bigo-ai">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Bigo AI</h2>
+          <p>Chat with Bigo—and customize Bigo's Bitmoji-style avatar anytime.</p>
+        </div>
+
+        <div class="ai-box">
+          <div class="ai-top">
+            <div class="bigo-brand">
+              <div class="bitmoji-stage" aria-live="polite">
+                <svg id="bigoBitmojiSvg" viewBox="0 0 120 120" role="img" aria-label="Bigo Bitmoji-style character"></svg>
+              </div>
+              <div>
+                <strong>Bigo</strong>
+                <div id="bigoAvatarTag" style="font-size:0.8rem; color:var(--muted);">Sporty Waves • Big Smile</div>
+              </div>
+            </div>
+            <div class="ai-actions-top">
+              <button type="button" id="toggleStudioBtn" class="btn btn-outline btn-sm">Customize Bitmoji</button>
+              <span class="ai-status">ONLINE</span>
+            </div>
+          </div>
+
+          <div id="avatarStudio" class="avatar-studio">
+            <div class="studio-controls">
+              <div>
+                <label for="avSkin">Skin Tone</label>
+                <select id="avSkin" class="select">
+                  <option value="#5c3824">Deep Ebony</option>
+                  <option value="#8d5524" selected>Rich Brown</option>
+                  <option value="#c68642">Warm Caramel</option>
+                  <option value="#f1c27d">Light Tan</option>
+                </select>
+              </div>
+              <div>
+                <label for="avHair">Hair / Cap</label>
+                <select id="avHair" class="select">
+                  <option value="waves" selected>Sporty Waves</option>
+                  <option value="fade">Clean Taper</option>
+                  <option value="locs">Twists / Locs</option>
+                  <option value="cap">BGS Blue Cap</option>
+                </select>
+              </div>
+              <div>
+                <label for="avOutfit">Outfit Color</label>
+                <select id="avOutfit" class="select">
+                  <option value="#3b82f6" selected>Royal Blue</option>
+                  <option value="#38bdf8">Sky Blue</option>
+                  <option value="#0ea5e9">Ocean Cyan</option>
+                  <option value="#6366f1">Indigo</option>
+                </select>
+              </div>
+              <div>
+                <label for="avGlasses">Eyewear</label>
+                <select id="avGlasses" class="select">
+                  <option value="none" selected>None</option>
+                  <option value="frames">Smart Frames</option>
+                  <option value="shades">Blue Shades</option>
+                </select>
+              </div>
+              <div>
+                <label for="avMood">Expression</label>
+                <select id="avMood" class="select">
+                  <option value="smile" selected>Big Smile</option>
+                  <option value="smirk">Confident Smirk</option>
+                  <option value="wink">Playful Wink</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="randAvatarBtn" class="btn btn-sm">Randomize Look</button>
+              <button type="button" id="resetAvatarBtn" class="btn btn-outline btn-sm">Reset Look</button>
+            </div>
+          </div>
+
+          <div class="chips">
+            <button type="button" class="chip" data-q="How do I place a website order?">Website order help</button>
+            <button type="button" class="chip" data-q="24 * 8 + 15">Quick math</button>
+            <button type="button" class="chip" data-q="Tips for staying focused in school?">School focus tips</button>
+          </div>
+
+          <div id="aiLog" class="chat-log" aria-live="polite">
+            <div class="bubble bubble-ai">Hey! I'm Bigo. Ask me about BGS website orders, quick math, or school habits—or tap Customize Bitmoji to change my look.</div>
+          </div>
+
+          <form id="aiForm" class="chat-form">
+            <input id="aiInput" class="input" type="text" placeholder="Message Bigo..." required />
+            <button type="submit" class="btn">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Terms &amp; Conditions</h2>
+          <p>Standard working terms for BGS Company website orders and support.</p>
+        </div>
+        <div class="policy-box">
+          <ul class="policy-list">
+            <li><strong>Negotiable Pricing:</strong> Build quotes are flexible and negotiable to fit a realistic budget for agreed scope.</li>
+            <li><strong>Upfront Payment:</strong> An upfront payment is required to start work and reserve build time.</li>
+            <li><strong>Scope &amp; Revisions:</strong> Features and deliverables are confirmed upfront; major additions outside the initial brief may adjust cost or timeline.</li>
+            <li><strong>Intellectual Property &amp; No Copying:</strong> All rights reserved. Website designs, code, and brand materials on this site may not be copied or reused without permission.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 BGS Company. All rights reserved.</span>
+      <span>Email: dchuksadophy@gmail.com • WhatsApp: +234 707 685 3201</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const WA = "2347076853201";
+      const EMAIL = "dchuksadophy@gmail.com";
+
+      function makeMailto(subject, lines) {
+        return (
+          "mailto:" +
+          EMAIL +
+          "?subject=" +
+          encodeURIComponent(subject) +
+          "&body=" +
+          encodeURIComponent(lines.join("\n"))
+        );
+      }
+
+      function makeWa(text) {
+        return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text);
+      }
+
+      function loadList(key) {
+        try {
+          return JSON.parse(localStorage.getItem(key) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveList(key, items) {
+        try {
+          localStorage.setItem(key, JSON.stringify(items));
+        } catch (e) {}
+      }
+
+      function renderLog(container, items, badgeFn) {
+        container.innerHTML = "";
+        items.slice(0, 4).forEach(function (item) {
+          const card = document.createElement("div");
+          card.className = "log-item";
+
+          const top = document.createElement("div");
+          top.className = "log-top";
+
+          const title = document.createElement("strong");
+          title.textContent = item.title;
+
+          const badge = document.createElement("span");
+          badge.className = "log-badge";
+          badge.textContent = badgeFn(item);
+
+          top.appendChild(title);
+          top.appendChild(badge);
+
+          const desc = document.createElement("p");
+          desc.textContent = item.detail;
+
+          card.appendChild(top);
+          card.appendChild(desc);
+          container.appendChild(card);
+        });
+      }
+
+      // Website Orders
+      const ORD_KEY = "bgs_site_orders_v1";
+      const orderForm = document.getElementById("orderForm");
+      const ordName = document.getElementById("ordName");
+      const ordContact = document.getElementById("ordContact");
+      const ordType = document.getElementById("ordType");
+      const ordBudget = document.getElementById("ordBudget");
+      const ordDetails = document.getElementById("ordDetails");
+      const orderWaBtn = document.getElementById("orderWaBtn");
+      const orderMailBtn = document.getElementById("orderMailBtn");
+      const orderStatus = document.getElementById("orderStatus");
+       const orderLog = document.getElementById("orderLog");
+
+      function syncOrderLinks() {
+        const name = (ordName.value || "Client").trim();
+        const contact = (ordContact.value || "Not given").trim();
+        const type = ordType.value;
+        const budget = (ordBudget.value || "Negotiable").trim();
+        const details = (ordDetails.value || "").trim();
+
+        const summaryText =
+          "Hi BGS Company, I want to place a website order:\n" +
+          "Name/Business: " + name + "\n" +
+          "Contact: " + contact + "\n" +
+          "Package: " + type + "\n" +
+          "Budget: " + budget + "\n" +
+          "Brief: " + (details || "To be discussed");
+
+        orderWaBtn.href = makeWa(summaryText);
+        orderMailBtn.href = makeMailto("BGS Website Order — " + type + " (" + name + ")", [
+          "To: " + EMAIL,
+          "Client/Business: " + name,
+          "Contact: " + contact,
+          "Website Type: " + type,
+          "Budget: " + budget,
+          "",
+          "Project Brief:",
+          details || "To be discussed"
+        ]);
+      }
+
+      [ordName, ordContact, ordType, ordBudget, ordDetails].forEach(function (el) {
+        el.addEventListener("input", syncOrderLinks);
+        el.addEventListener("change", syncOrderLinks);
+      });
+
+      orderForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        syncOrderLinks();
+        const next = [{
+          title: (ordName.value || "Client").trim() + " — " + ordType.value,
+          meta: (ordBudget.value || "Negotiable").trim(),
+          detail: (ordDetails.value || "").trim() + " (" + (ordContact.value || "").trim() + ")"
+        }].concat(loadList(ORD_KEY));
+        saveList(ORD_KEY, next);
+        renderLog(orderLog, next, function (it) { return it.meta; });
+        orderStatus.textContent = "Order brief saved locally. Click Send Order on WhatsApp or Email Order to dchuksadophy@gmail.com to send it.";
+      });
+
+      renderLog(orderLog, loadList(ORD_KEY), function (it) { return it.meta; });
+      syncOrderLinks();
+
+      // Complaints
+      const CMP_KEY = "bgs_site_complaints_v1";
+      const complaintForm = document.getElementById("complaintForm");
+      const cmpName = document.getElementById("cmpName");
+      const cmpCategory = document.getElementById("cmpCategory");
+      const cmpProject = document.getElementById("cmpProject");
+      const cmpDesc = document.getElementById("cmpDesc");
+      const cmpMailBtn = document.getElementById("cmpMailBtn");
+      const cmpWaBtn = document.getElementById("cmpWaBtn");
+      const cmpStatus = document.getElementById("cmpStatus");
+      const cmpLog = document.getElementById("cmpLog");
+
+      function syncComplaintLinks() {
+        const name = (cmpName.value || "Client").trim();
+        const cat = cmpCategory.value;
+        const proj = (cmpProject.value || "Not specified").trim();
+        const desc = (cmpDesc.value || "").trim();
+
+        cmpMailBtn.href = makeMailto("BGS Complaint [" + cat + "] from " + name, [
+          "To: " + EMAIL,
+          "Client: " + name,
+          "Category: " + cat,
+          "Project/Ref: " + proj,
+          "",
+          "Details:",
+          desc || "See message"
+        ]);
+        cmpWaBtn.href = makeWa(
+          "Hi BGS Company, complaint/support from " + name + " (" + cat + ", Ref: " + proj + "): " + (desc || "Need assistance")
+        );
+      }
+
+      [cmpName, cmpCategory, cmpProject, cmpDesc].forEach(function (el) {
+        el.addEventListener("input", syncComplaintLinks);
+        el.addEventListener("change", syncComplaintLinks);
+      });
+
+      complaintForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        syncComplaintLinks();
+        const next = [{
+          title: (cmpName.value || "Client").trim() + " (" + cmpCategory.value + ")",
+          meta: (cmpProject.value || "General").trim(),
+          detail: (cmpDesc.value || "").trim()
+        }].concat(loadList(CMP_KEY));
+        saveList(CMP_KEY, next);
+        renderLog(cmpLog, next, function (it) { return it.meta; });
+        cmpStatus.textContent = "Complaint logged locally and pre-filled for " + EMAIL + " and WhatsApp.";
+      });
+
+      renderLog(cmpLog, loadList(CMP_KEY), function (it) { return it.meta; });
+      syncComplaintLinks();
+
+      // Check In
+      const CHK_KEY = "bgs_site_checkins_v1";
+      const checkinForm = document.getElementById("checkinForm");
+      const chkName = document.getElementById("chkName");
+      const chkTopic = document.getElementById("chkTopic");
+      const chkMsg = document.getElementById("chkMsg");
+      const chkMailBtn = document.getElementById("chkMailBtn");
+      const chkWaBtn = document.getElementById("chkWaBtn");
+      const chkStatus = document.getElementById("chkStatus");
+      const chkLog = document.getElementById("chkLog");
+
+      function syncCheckinLinks() {
+        const name = (chkName.value || "Client").trim();
+        const topic = chkTopic.value;
+        const msg = (chkMsg.value || "").trim();
+
+        chkMailBtn.href = makeMailto("BGS Check-In: " + topic + " (" + name + ")", [
+          "To: " + EMAIL,
+          "From: " + name,
+          "Topic: " + topic,
+          "",
+          msg || "Checking in."
+        ]);
+        chkWaBtn.href = makeWa("Hi BGS Company, check-in from " + name + " [" + topic + "]: " + (msg || "Checking in."));
+      }
+
+      [chkName, chkTopic, chkMsg].forEach(function (el) {
+        el.addEventListener("input", syncCheckinLinks);
+        el.addEventListener("change", syncCheckinLinks);
+      });
+
+      checkinForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        syncCheckinLinks();
+        const next = [{
+          title: (chkName.value || "Client").trim() + " — " + chkTopic.value,
+          meta: "Check-In",
+          detail: (chkMsg.value || "").trim()
+        }].concat(loadList(CHK_KEY));
+        saveList(CHK_KEY, next);
+        renderLog(chkLog, next, function (it) { return it.meta; });
+        chkStatus.textContent = "Check-in saved locally and ready to send to " + EMAIL + " or WhatsApp.";
+      });
+
+      renderLog(chkLog, loadList(CHK_KEY), function (it) { return it.meta; });
+      syncCheckinLinks();
+
+      // Bigo Bitmoji & AI Chatbot
+      const AVATAR_KEY = "bgs_blue_bigo_bitmoji_v1";
+      const bigoBitmojiSvg = document.getElementById("bigoBitmojiSvg");
+      const bigoAvatarTag = document.getElementById("bigoAvatarTag");
+      const toggleStudioBtn = document.getElementById("toggleStudioBtn");
+      const avatarStudio = document.getElementById("avatarStudio");
+      const avSkin = document.getElementById("avSkin");
+      const avHair = document.getElementById("avHair");
+      const avOutfit = document.getElementById("avOutfit");
+      const avGlasses = document.getElementById("avGlasses");
+      const avMood = document.getElementById("avMood");
+      const randAvatarBtn = document.getElementById("randAvatarBtn");
+      const resetAvatarBtn = document.getElementById("resetAvatarBtn");
+
+      const defaultAvatar = {
+        skin: "#8d5524",
+        hair: "waves",
+        outfit: "#3b82f6",
+        glasses: "none",
+        mood: "smile"
+      };
+
+      function renderBitmoji(cfg) {
+        avSkin.value = cfg.skin;
+        avHair.value = cfg.hair;
+        avOutfit.value = cfg.outfit;
+        avGlasses.value = cfg.glasses;
+        avMood.value = cfg.mood;
+
+        let hairSvg = "";
+        if (cfg.hair === "waves") {
+          hairSvg =
+            '<path d="M31 46 C31 20, 89 20, 89 46 C84 35, 74 32, 60 32 C46 32, 36 35, 31 46 Z" fill="#0f172a"/>' +
+            '<path d="M38 32 Q46 27 54 32 M54 32 Q62 27 70 32 M70 32 Q77 28 83 33" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round"/>';
+        } else if (cfg.hair === "fade") {
+          hairSvg = '<path d="M34 45 C35 24, 85 24, 86 45 C78 35, 42 35, 34 45 Z" fill="#090d16"/>';
+        } else if (cfg.hair === "locs") {
+          hairSvg =
+            '<rect x="28" y="34" width="9" height="38" rx="4.5" fill="#1e293b"/>' +
+            '<rect x="83" y="34" width="9" height="38" rx="4.5" fill="#1e293b"/>' +
+            '<path d="M31 44 C31 19, 89 19, 89 44 Z" fill="#1e293b"/>';
+        } else {
+          hairSvg =
+            '<path d="M30 42 C32 20, 88 20, 90 42 Z" fill="#38bdf8"/>' +
+            '<rect x="27" y="39" width="66" height="6" rx="3" fill="#060b16"/>';
+        }
+
+        let eyesSvg = "";
+        if (cfg.mood === "wink") {
+          eyesSvg =
+            '<circle class="avatar-eye" cx="47.5" cy="54" r="3.6" fill="#060b16"/>' +
+            '<circle cx="48.5" cy="52.8" r="1.1" fill="#ffffff"/>' +
+            '<path d="M68 54 Q73 50 78 54" stroke="#060b16" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+        } else {
+          eyesSvg =
+            '<circle class="avatar-eye" cx="47.5" cy="54" r="3.6" fill="#060b16"/>' +
+            '<circle cx="48.5" cy="52.8" r="1.1" fill="#ffffff"/>' +
+            '<circle class="avatar-eye" cx="72.5" cy="54" r="3.6" fill="#060b16"/>' +
+            '<circle cx="73.5" cy="52.8" r="1.1" fill="#ffffff"/>';
+        }
+
+        let glassesSvg = "";
+        if (cfg.glasses === "frames") {
+          glassesSvg =
+            '<rect x="38" y="48" width="18" height="12" rx="3.5" fill="rgba(255,255,255,0.12)" stroke="#f8fafc" stroke-width="2.2"/>' +
+            '<rect x="64" y="48" width="18" height="12" rx="3.5" fill="rgba(255,255,255,0.12)" stroke="#f8fafc" stroke-width="2.2"/>' +
+            '<line x1="56" y1="53.5" x2="64" y2="53.5" stroke="#f8fafc" stroke-width="2.2"/>';
+        } else if (cfg.glasses === "shades") {
+          glassesSvg =
+            '<rect x="37" y="48" width="19" height="12" rx="3.5" fill="#060b16" stroke="#38bdf8" stroke-width="2"/>' +
+            '<rect x="64" y="48" width="19" height="12" rx="3.5" fill="#060b16" stroke="#38bdf8" stroke-width="2"/>' +
+            '<line x1="56" y1="53.5" x2="64" y2="53.5" stroke="#38bdf8" stroke-width="2"/>';
+        }
+
+        let mouthSvg = "";
+        if (cfg.mood === "smirk") {
+          mouthSvg = '<path d="M50 70 Q62 74 73 66" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>';
+        } else {
+          mouthSvg =
+            '<path d="M47 67 Q60 79 73 67 Z" fill="#ffffff"/>' +
+            '<path d="M47 67 Q60 79 73 67" stroke="#060b16" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+        }
+
+        bigoBitmojiSvg.innerHTML =
+          '<path d="M22 116 C25 87, 95 87, 98 116 Z" fill="' + cfg.outfit + '"/>' +
+          '<path d="M48 89 L60 99 L72 89" fill="rgba(6,11,22,0.3)"/>' +
+          '<rect x="52" y="76" width="16" height="16" rx="6" fill="' + cfg.skin + '"/>' +
+          '<circle cx="33" cy="56" r="5" fill="' + cfg.skin + '"/>' +
+          '<circle cx="87" cy="56" r="5" fill="' + cfg.skin + '"/>' +
+          '<rect x="34" y="30" width="52" height="51" rx="23" fill="' + cfg.skin + '"/>' +
+          '<path d="M42 46 Q47.5 43 53 46" stroke="#060b16" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+          '<path d="M67 46 Q72.5 43 78 46" stroke="#060b16" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+          hairSvg +
+          eyesSvg +
+          glassesSvg +
+          mouthSvg;
+
+        bigoAvatarTag.textContent =
+          avHair.options[avHair.selectedIndex].text + " • " + avMood.options[avMood.selectedIndex].text;
+        saveList(AVATAR_KEY, [cfg]);
+      }
+
+      function readAvatarForm() {
+        return {
+          skin: avSkin.value,
+          hair: avHair.value,
+          outfit: avOutfit.value,
+          glasses: avGlasses.value,
+          mood: avMood.value
+        };
+      }
+
+      toggleStudioBtn.addEventListener("click", function () {
+        avatarStudio.classList.toggle("open");
+        toggleStudioBtn.textContent = avatarStudio.classList.contains("open") ? "Hide Bitmoji Studio" : "Customize Bitmoji";
+      });
+
+      [avSkin, avHair, avOutfit, avGlasses, avMood].forEach(function (el) {
+        el.addEventListener("change", function () {
+          renderBitmoji(readAvatarForm());
+        });
+      });
+
+      randAvatarBtn.addEventListener("click", function () {
+        const pick = function (sel) {
+          return sel.options[Math.floor(Math.random() * sel.options.length)].value;
+        };
+        renderBitmoji({
+          skin: pick(avSkin),
+          hair: pick(avHair),
+          outfit: pick(avOutfit),
+          glasses: pick(avGlasses),
+          mood: pick(avMood)
+        });
+      });
+
+      resetAvatarBtn.addEventListener("click", function () {
+        renderBitmoji(defaultAvatar);
+      });
+
+      const savedAv = loadList(AVATAR_KEY)[0];
+      renderBitmoji(savedAv ? Object.assign({}, defaultAvatar, savedAv) : defaultAvatar);
+
+      const aiLog = document.getElementById("aiLog");
+      const aiForm = document.getElementById("aiForm");
+      const aiInput = document.getElementById("aiInput");
+      const chips = document.querySelectorAll(".chip");
+      let turnIndex = 0;
+
+      function pickVariant(list) {
+        const out = list[turnIndex % list.length];
+        turnIndex += 1;
+        return out;
+      }
+
+      function solveMath(raw) {
+        const s = raw
+          .toLowerCase()
+          .replace(/^(what is|calculate|solve|find|evaluate|compute)\s+/i, "")
+          .replace(/\?/g, "")
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/\^/g, "**")
+          .trim();
+
+        const pctMatch = s.match(/^(\d+(?:\.\d+)?)\s*%\s*(?:of\s*)?(\d+(?:\.\d+)?)$/);
+        if (pctMatch) {
+          return pctMatch[1] + "% of " + pctMatch[2] + " is " + ((parseFloat(pctMatch[1]) / 100) * parseFloat(pctMatch[2])) + ".";
+        }
+        if (/^[0-9+\-*/().\s*]+$/.test(s) && /[0-9]/.test(s) && /[+\-*/]/.test(s)) {
+          try {
+            const val = Function('"use strict"; return (' + s + ");")();
+            if (typeof val === "number" && Number.isFinite(val)) {
+              return s + " = " + val + ".";
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      function getBigoReply(rawText) {
+        const text = rawText.trim();
+        const q = text.toLowerCase();
+
+        if (/^(idk|i don'?t know|not sure|dunno|whatever|meh|nothing)$/i.test(q)) {
+          return pickVariant([
+            "No worries at all. Want help with a website order, a quick math check, or school focus?",
+            "All good. Tap one of the quick buttons above or tell me what you're working on."
+          ]);
+        }
+
+        if (/^(hi+|hyy+|hey+|yo+|sup|what'?s up|hello|good morning|good afternoon|good evening)/i.test(q)) {
+          return pickVariant([
+            "Hey! How can I help today—website orders, support check-ins, math, or school tips?",
+            "Yo! Ready when you are. What's on your mind?"
+          ]);
+        }
+
+        const mathRes = solveMath(text);
+        if (mathRes) {
+          return mathRes + " Need another calculation?";
+        }
+
+        if (q.includes("order") || q.includes("website") || q.includes("price") || q.includes("budget") || q.includes("pay")) {
+          return "Head up to the Website Orders section to pick a package, set a negotiable budget, and send your brief via WhatsApp or email to dchuksadophy@gmail.com. Upfront payment starts the build.";
+        }
+
+        if (q.includes("complain") || q.includes("issue") || q.includes("bug") || q.includes("check in") || q.includes("checkin")) {
+          return "You can log issues under Complaints & Support or send a status note under Check In With Me—both can be sent straight to dchuksadophy@gmail.com or +234 707 685 3201.";
+        }
+
+        if (q.includes("school") || q.includes("study") || q.includes("exam") || q.includes("test") || q.includes("math")) {
+          return "Break study sessions into focused blocks, test yourself with practice questions rather than passive re-reading, and drop any math expression right here if you want it solved.";
+        }
+
+        return pickVariant([
+          "Got it. Tell me a bit more about what you want to do, or jump to Website Orders, Complaints, or Check In.",
+          "Makes sense. Want to tackle a website order, a quick calculation, or a study question next?"
+        ]);
+      }
+
+      function appendBubble(who, text) {
+        const el = document.createElement("div");
+        el.className = "bubble " + (who === "user" ? "bubble-user" : "bubble-ai");
+        el.textContent = text;
+        aiLog.appendChild(el);
+        aiLog.scrollTop = aiLog.scrollHeight;
+      }
+
+      function askBigo(question) {
+        const clean = question.trim();
+        if (!clean) return;
+        appendBubble("user", clean);
+        const reply = getBigoReply(clean);
+        setTimeout(function () {
+          appendBubble("ai", reply);
+        }, 120);
+      }
+
+      aiForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        askBigo(aiInput.value);
+        aiInput.value = "";
+        aiInput.focus();
+      });
+
+      chips.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          askBigo(btn.getAttribute("data-q") || btn.textContent);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+
 
     
