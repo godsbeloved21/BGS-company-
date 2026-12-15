@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BGS Company — Premium Web Builds &amp; Shop</title>
+  <title>BGS Company — Website Orders, Support &amp; Bigo AI</title>
   <style>
     :root {
-      --bg: #07090e;
-      --card: #111520;
-      --card-2: #0c1019;
+      --bg: #060b16;
+      --surface: #0a1222;
+      --card: #0e172a;
+      --card-hover: #13203a;
       --text: #f8fafc;
-      --muted: #9ca3af;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --gold: #fbbf24;
-      --gold-deep: #d97706;
-      --border: rgba(255, 255, 255, 0.09);
-      --gold-border: rgba(251, 191, 36, 0.32);
+      --muted: #9fb0c7;
+      --blue: #3b82f6;
+      --blue-bright: #60a5fa;
+      --sky: #38bdf8;
+      --border: rgba(148, 163, 184, 0.14);
+      --blue-border: rgba(59, 130, 246, 0.36);
     }
 
     * {
@@ -32,54 +32,64 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 15% 8%, rgba(251, 191, 36, 0.11), transparent 36%),
-        radial-gradient(circle at 85% 14%, rgba(16, 185, 129, 0.12), transparent 38%),
+        radial-gradient(circle at 14% 0%, rgba(59, 130, 246, 0.18), transparent 38%),
+        radial-gradient(circle at 88% 10%, rgba(56, 189, 248, 0.11), transparent 34%),
         var(--bg);
       color: var(--text);
-      line-height: 1.52;
+      line-height: 1.55;
     }
 
     .container {
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0 18px;
     }
 
     header {
-      padding: 15px 0;
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(7, 9, 14, 0.92);
+      z-index: 30;
+      background: rgba(6, 11, 22, 0.94);
       backdrop-filter: blur(10px);
-      z-index: 20;
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
+      padding: 15px 0;
       flex-wrap: wrap;
     }
 
     .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 900;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       letter-spacing: 0.6px;
     }
 
-    .brand span {
-      background: linear-gradient(90deg, var(--gold), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      color: #041024;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.88rem;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 15px;
       flex-wrap: wrap;
     }
 
@@ -88,32 +98,32 @@
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 600;
-      transition: color 0.18s ease;
     }
 
     .nav-links a:not(.btn):hover {
-      color: var(--gold);
+      color: var(--sky);
     }
 
     .btn {
-      display: inline-block;
-      background: linear-gradient(135deg, #34d399, var(--accent));
-      color: #03150e;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      color: #041024;
       font-weight: 800;
       text-decoration: none;
-      padding: 10px 17px;
+      padding: 10px 16px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       border: none;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.24);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
 
     .btn:hover {
       transform: translateY(-1px);
       filter: brightness(1.06);
-      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.34);
     }
 
     .btn-sm {
@@ -122,1169 +132,218 @@
       border-radius: 8px;
     }
 
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
     .btn-outline {
-      background: rgba(255, 255, 255, 0.03);
+      background: transparent;
       color: var(--text);
-      border: 1px solid var(--gold-border);
-      box-shadow: none;
+      border: 1px solid var(--border);
     }
 
     .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.08);
-      box-shadow: 0 6px 18px rgba(251, 191, 36, 0.14);
+      border-color: var(--blue-border);
+      color: var(--blue-bright);
     }
 
     .hero {
-      padding: 42px 0 28px;
+      padding: 46px 0 32px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
       align-items: center;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .hero {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 1.25fr 0.75fr;
       }
     }
 
-    .pill {
+    .eyebrow {
       display: inline-block;
-      background: rgba(251, 191, 36, 0.12);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      padding: 5px 13px;
-      border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--sky);
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid var(--blue-border);
+      padding: 5px 11px;
+      border-radius: 999px;
       margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(1.95rem, 5vw, 2.85rem);
-      line-height: 1.13;
+      font-size: clamp(2rem, 5vw, 2.85rem);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
       margin-bottom: 14px;
-      letter-spacing: -0.4px;
     }
 
     h1 span {
-      background: linear-gradient(95deg, var(--gold), #fde68a 45%, #34d399);
+      background: linear-gradient(90deg, var(--blue-bright), var(--sky));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .lead {
+    .hero-copy {
       color: var(--muted);
       font-size: 1rem;
-      margin-bottom: 20px;
-    }
-
-    .lead strong {
-      color: var(--text);
+      max-width: 60ch;
+      margin-bottom: 22px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 11px;
+      gap: 10px;
     }
 
-    .showcase-card {
-      background: linear-gradient(160deg, #161c2c, #0d111a);
-      border: 1px solid var(--gold-border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    .summary-panel {
+      background: var(--card);
+      border: 1px solid var(--blue-border);
+      border-radius: 16px;
+      padding: 20px;
     }
 
-    .showcase-badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #07090e;
-      background: linear-gradient(90deg, var(--gold), #fcd34d);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 11px;
+    .summary-panel h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: var(--sky);
     }
 
-    .showcase-title {
-      font-size: 1.42rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .showcase-copy {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-
-    .showcase-points {
+    .summary-list {
       list-style: none;
       display: grid;
-      gap: 9px;
+      gap: 10px;
       font-size: 0.9rem;
     }
 
-    .showcase-points li {
-      background: rgba(255, 255, 255, 0.03);
+    .summary-list li {
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 10px 12px;
       border-radius: 10px;
+      padding: 10px 12px;
     }
 
-    .showcase-points li strong {
-      color: var(--gold);
+    .summary-list strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .summary-list span {
+      color: var(--muted);
+      font-size: 0.85rem;
     }
 
     section {
-      padding: 32px 0;
+      padding: 34px 0;
     }
 
-    .section-title {
-      font-size: 1.46rem;
-      margin-bottom: 6px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      font-size: 0.94rem;
+    .sec-head {
       margin-bottom: 18px;
     }
 
-    .section-sub strong {
-      color: var(--text);
+    .sec-head h2 {
+      font-size: 1.48rem;
+      margin-bottom: 5px;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold-border);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .card img {
-      width: 100%;
-      height: 164px;
-      object-fit: cover;
-      display: block;
-      background: #0a0d14;
-    }
-
-    .card-body {
-      padding: 17px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 11px;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.73rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .card-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .card-link:hover {
-      color: var(--gold);
-      text-decoration: underline;
-    }
-
-    .terms-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .terms-list {
-      padding-left: 18px;
-      display: grid;
-      gap: 10px;
+    .sec-head p {
       color: var(--muted);
       font-size: 0.94rem;
     }
 
-    .terms-list strong {
-      color: var(--gold);
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
     }
 
-    .ai-box,
-    .feedback-box {
+    .service-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-    }
-
-    .ai-box {
-      border-color: rgba(16, 185, 129, 0.32);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-    }
-
-    .ai-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-
-    .bigo-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    @keyframes bitmojiFloat {
-      0%, 100% {
-        transform: translateY(0px) rotate(-1.5deg);
-      }
-      50% {
-        transform: translateY(-4px) rotate(1.5deg);
-      }
-    }
-
-    @keyframes bitmojiBlink {
-      0%, 92%, 100% {
-        transform: scaleY(1);
-      }
-      96% {
-        transform: scaleY(0.15);
-      }
-    }
-
-    .bitmoji-stage {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      background: radial-gradient(circle at top, rgba(251, 191, 36, 0.25), rgba(16, 185, 129, 0.14) 60%, #090d16);
-      border: 2px solid var(--gold-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      animation: bitmojiFloat 2.8s ease-in-out infinite;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .bitmoji-stage svg {
-      width: 62px;
-      height: 62px;
-    }
-
-    .avatar-eye {
-      transform-origin: center;
-      animation: bitmojiBlink 3.6s infinite;
-    }
-
-    .ai-actions-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .ai-status {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--accent);
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .avatar-studio {
-      background: var(--card-2);
-      border: 1px solid var(--gold-border);
       border-radius: 14px;
-      padding: 13px;
-      margin-bottom: 12px;
-      display: none;
-    }
-
-    .avatar-studio.open {
-      display: block;
-    }
-
-    .studio-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 9px;
-      margin-bottom: 10px;
-    }
-
-    .studio-controls label {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .chip {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      cursor: pointer;
-      transition: border-color 0.16s ease, color 0.16s ease;
-    }
-
-    .chip:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .chat-log {
-      background: #080b12;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
-      min-height: 145px;
-      max-height: 280px;
-      overflow-y: auto;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      margin-bottom: 12px;
-    }
-
-    .bubble {
-      padding: 10px 13px;
-      border-radius: 11px;
-      font-size: 0.92rem;
-      max-width: 92%;
-      white-space: pre-line;
-    }
-
-    .bubble-ai {
-      background: #151c2c;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      align-self: flex-start;
-    }
-
-    .bubble-user {
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      color: #dcfce7;
-      align-self: flex-end;
-    }
-
-    .chat-form,
-    .fb-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .chat-form {
-      grid-template-columns: 1fr auto;
-    }
-
-    @media (max-width: 520px) {
-      .chat-form {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (min-width: 640px) {
-      .fb-top {
-        display: grid;
-        grid-template-columns: 1fr 190px;
-        gap: 10px;
-      }
-    }
-
-    .input,
-    .select,
-    .textarea {
-      width: 100%;
-      background: #080b12;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-
-    .textarea {
-      min-height: 84px;
-      resize: vertical;
-    }
-
-    .input:focus,
-    .select:focus,
-    .textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
-
-    .chat-foot,
-    .fb-actions {
-      margin-top: 8px;
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.88rem;
+      gap: 14px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--blue-border);
+      background: var(--card-hover);
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--sky);
+      margin-bottom: 8px;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
       color: var(--muted);
-    }
-
-    .fb-note {
-      color: var(--gold);
-      font-size: 0.86rem;
-    }
-
-    .fb-items {
-      margin-top: 14px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .fb-item {
-      background: #0b0e17;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
       font-size: 0.9rem;
     }
 
-    .fb-item span {
-      color: var(--gold);
+    .service-meta {
       font-size: 0.82rem;
-      margin-left: 6px;
-    }
-
-    .fb-item p {
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    footer {
+      color: #cbd5e1;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
-      padding: 24px 0 36px;
-      margin-top: 24px;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .portal-grid.two-col {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .box h3 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+
+    .box-sub {
       color: var(--muted);
       font-size: 0.88rem;
+      margin-bottom: 16px;
     }
 
-    .footer-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="container nav">
-      <div class="brand">BGS <span>COMPANY</span></div>
-      <div class="nav-links">
-        <a href="#web-and-shop">Web &amp; Shop</a>
-        <a href="#terms">Terms &amp; Conditions</a>
-        <a href="#bigo-ai">Bigo</a>
-        <a href="#feedback">Feedback</a>
-        <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20chat%20about%20Web%20%26%20Shop." target="_blank" rel="noopener">WhatsApp</a>
-      </div>
-    </div>
-  </header>
+    .form-grid {
+      display: grid;
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="pill">LOCAL &amp; INTERNATIONAL • NEGOTIABLE FOR YOUR WALLET</div>
-        <h1>Peak satisfaction, <span>affordable</span> web &amp; drops for your wallet.</h1>
-        <p class="lead">
-          <strong>BGS Company</strong> focuses on peak customer satisfaction locally and internationally—offering negotiable web builds tailored for your wallet plus shop drops you can order directly on WhatsApp.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20negotiate%20a%20web%20build%20for%20my%20wallet." target="_blank" rel="noopener">Negotiate Web Build</a>
-          <a class="btn btn-outline" href="#bigo-ai">Chat with Bigo</a>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="showcase-card">
-          <div class="showcase-badge">BGS COMPANY</div>
-          <div class="showcase-title">Built for Local &amp; Global Buyers</div>
-          <p class="showcase-copy">Simple terms, fair negotiation for your wallet, and direct WhatsApp ordering.</p>
-          <ul class="showcase-points">
-            <li><strong>Web:</strong> Affordable &amp; negotiable websites/storefronts for your wallet</li>
-            <li><strong>Shop:</strong> Featured drops with delivery address required</li>
-            <li><strong>Payment:</strong> Upfront payment required to start</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="web-and-shop">
-      <div class="container">
-        <h2 class="section-title">Web &amp; Shop</h2>
-        <p class="section-sub"><strong>Web</strong> is for affordable, negotiable website/storefront builds; <strong>Shop</strong> is for product drops you can order with your delivery address and upfront payment.</p>
-        <div class="grid">
-          <div class="card">
-            <img
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-              alt="Web design and storefront build"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="card-body">
-              <div>
-                <span class="tag">WEB • NEGOTIABLE</span>
-                <h3>Website &amp; Storefront Builds</h3>
-                <p>Clean landing pages and online shops priced affordably and negotiable for your wallet. Upfront payment starts the build.</p>
-              </div>
-              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20a%20web%20build%20and%20want%20to%20negotiate%20for%20my%20wallet." target="_blank" rel="noopener">Order Web Build →</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <img
-              src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-              alt="Footwear shop item"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="card-body">
-              <div>
-                <span class="tag">SHOP • ADDRESS REQUIRED</span>
-                <h3>Footwear &amp; Drops</h3>
-                <p>Available locally and internationally. Provide your delivery address and upfront payment on WhatsApp to lock your order.</p>
-              </div>
-              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20shop%20Footwear%20%26%20Drops.%20My%20delivery%20address%20is%3A%20" target="_blank" rel="noopener">Shop Now →</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <img
-              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
-              alt="Tech and accessories shop item"
-              loading="lazy"
-              onerror="this.style.display='none'"
-            />
-            <div class="card-body">
-              <div>
-                <span class="tag">SHOP • UPFRONT PAY</span>
-                <h3>Gear &amp; Extras</h3>
-                <p>Selected items and extras for local and international buyers. Delivery address and upfront payment are required.</p>
-              </div>
-              <a class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20order%20from%20Gear%20%26%20Extras.%20My%20delivery%20address%20is%3A%20" target="_blank" rel="noopener">Order Item →</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="terms">
-      <div class="container">
-        <h2 class="section-title">Terms &amp; Conditions</h2>
-        <p class="section-sub">Please review these terms before ordering from Web &amp; Shop.</p>
-        <div class="terms-box">
-          <ul class="terms-list">
-            <li><strong>Satisfaction:</strong> We aim for peak customer satisfaction locally and internationally.</li>
-            <li><strong>Wallet-Friendly Web Pricing:</strong> Web build prices are affordable and negotiable for your wallet.</li>
-            <li><strong>Upfront Payment:</strong> Upfront payment is required to begin any web build or product order.</li>
-            <li><strong>Delivery Address:</strong> A valid delivery address is required for all physical product orders.</li>
-            <li><strong>No Copying:</strong> All rights reserved. This website, its design, code, and content cannot be copied or reused without permission.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="bigo-ai">
-      <div class="container">
-        <h2 class="section-title">Bigo</h2>
-        <p class="section-sub">Chat naturally with Bigo—and customize Bigo's Bitmoji-style avatar anytime.</p>
-        <div class="ai-box">
-          <div class="ai-top">
-            <div class="bigo-brand">
-              <div class="bitmoji-stage" aria-live="polite">
-                <svg id="bigoBitmojiSvg" viewBox="0 0 120 120" role="img" aria-label="Bigo Bitmoji-style character"></svg>
-              </div>
-              <div>
-                <strong>Bigo</strong>
-                <div id="bigoAvatarTag" style="font-size:0.8rem; color:var(--muted);">Sporty Waves • Big Smile</div>
-              </div>
-            </div>
-            <div class="ai-actions-top">
-              <button type="button" id="toggleStudioBtn" class="btn btn-outline btn-sm">Customize Bigo</button>
-              <span class="ai-status">ACTIVE &amp; READY</span>
-            </div>
-          </div>
-
-          <div id="avatarStudio" class="avatar-studio">
-            <div class="studio-controls">
-              <div>
-                <label for="avSkin">Skin Tone</label>
-                <select id="avSkin" class="select">
-                  <option value="#5c3824">Deep Ebony</option>
-                  <option value="#8d5524" selected>Rich Brown</option>
-                  <option value="#c68642">Warm Caramel</option>
-                  <option value="#f1c27d">Light Tan</option>
-                </select>
-              </div>
-              <div>
-                <label for="avHair">Hair / Cap</label>
-                <select id="avHair" class="select">
-                  <option value="waves" selected>Sporty Waves</option>
-                  <option value="fade">Clean Taper</option>
-                  <option value="locs">Twists / Locs</option>
-                  <option value="cap">BGS Gold Cap</option>
-                </select>
-              </div>
-              <div>
-                <label for="avOutfit">Outfit Color</label>
-                <select id="avOutfit" class="select">
-                  <option value="#10b981" selected>Emerald Green</option>
-                  <option value="#fbbf24">Royal Gold</option>
-                  <option value="#38bdf8">Sky Blue</option>
-                  <option value="#a855f7">Violet</option>
-                </select>
-              </div>
-              <div>
-                <label for="avGlasses">Eyewear</label>
-                <select id="avGlasses" class="select">
-                  <option value="none" selected>None</option>
-                  <option value="frames">Smart Frames</option>
-                  <option value="shades">Gold Shades</option>
-                </select>
-              </div>
-              <div>
-                <label for="avMood">Expression</label>
-                <select id="avMood" class="select">
-                  <option value="smile" selected>Big Smile</option>
-                  <option value="smirk">Confident Smirk</option>
-                  <option value="wink">Playful Wink</option>
-                </select>
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" id="randAvatarBtn" class="btn btn-sm">Randomize Look</button>
-              <button type="button" id="resetAvatarBtn" class="btn btn-outline btn-sm">Reset Look</button>
-            </div>
-          </div>
-
-          <div class="chips">
-            <button type="button" class="chip" data-q="How do I balance school life, exams, and rest?">School life tips</button>
-            <button type="button" class="chip" data-q="24 * 8 + 15">Math example</button>
-            <button type="button" class="chip" data-q="How does wallet negotiation work for a web build?">Web build pricing</button>
-          </div>
-
-          <div id="aiLog" class="chat-log" aria-live="polite">
-            <div class="bubble bubble-ai">Hey! What are we working on today—school prep, a math problem, a web build, or customizing my look above?</div>
-          </div>
-
-          <form id="aiForm" class="chat-form">
-            <input id="aiInput" class="input" type="text" placeholder="Talk to Bigo..." required />
-            <button type="submit" class="btn">Send</button>
-          </form>
-
-          <div class="chat-foot">
-            <span>Direct WhatsApp: <strong>+234 707 685 3201</strong></span>
-            <a id="aiWaLink" class="card-link" href="https://wa.me/2347076853201?text=Hi%20BGS%20Company%2C%20I%20want%20to%20chat%20about%20BGS." target="_blank" rel="noopener">Chat on WhatsApp →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="feedback">
-      <div class="container">
-        <h2 class="section-title">Feedback</h2>
-        <p class="section-sub">
-          Feedback here goes to <strong>dchuksadophy@gmail.com</strong>—saved locally in your browser and ready to send via your email app.
-        </p>
-        <div class="feedback-box">
-          <form id="fbForm" class="fb-grid">
-            <div class="fb-top">
-              <input id="fbName" class="input" type="text" placeholder="Your name (optional)" maxlength="60" />
-              <select id="fbRating" class="select" aria-label="Rating">
-                <option value="5/5">5/5 — Great</option>
-                <option value="4/5">4/5 — Good</option>
-                <option value="3/5">3/5 — Okay</option>
-              </select>
-            </div>
-            <textarea id="fbText" class="textarea" placeholder="Write your feedback for dchuksadophy@gmail.com..." required></textarea>
-            <div class="fb-actions">
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button type="submit" class="btn">Post Feedback</button>
-                <a id="fbMailLink" class="btn btn-outline" href="mailto:dchuksadophy@gmail.com?subject=BGS%20Company%20Feedback">Send to dchuksadophy@gmail.com</a>
-              </div>
-              <div id="fbStatus" class="fb-note" aria-live="polite"></div>
-            </div>
-          </form>
-          <div id="fbList" class="fb-items"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-row">
-      <span>© 2026 BGS Company • Local &amp; International • All rights reserved. Do not copy.</span>
-      <span>WhatsApp: +234 707 685 3201</span>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const WA = "2347076853201";
-      const TARGET_EMAIL = "dchuksadophy@gmail.com";
-      const AVATAR_KEY = "bgs_bigo_bitmoji_v1";
-
-      const bigoBitmojiSvg = document.getElementById("bigoBitmojiSvg");
-      const bigoAvatarTag = document.getElementById("bigoAvatarTag");
-      const toggleStudioBtn = document.getElementById("toggleStudioBtn");
-      const avatarStudio = document.getElementById("avatarStudio");
-      const avSkin = document.getElementById("avSkin");
-      const avHair = document.getElementById("avHair");
-      const avOutfit = document.getElementById("avOutfit");
-      const avGlasses = document.getElementById("avGlasses");
-      const avMood = document.getElementById("avMood");
-      const randAvatarBtn = document.getElementById("randAvatarBtn");
-      const resetAvatarBtn = document.getElementById("resetAvatarBtn");
-
-      const defaultAvatar = {
-        skin: "#8d5524",
-        hair: "waves",
-        outfit: "#10b981",
-        glasses: "none",
-        mood: "smile"
-      };
-
-      function renderBitmoji(cfg) {
-        avSkin.value = cfg.skin;
-        avHair.value = cfg.hair;
-        avOutfit.value = cfg.outfit;
-        avGlasses.value = cfg.glasses;
-        avMood.value = cfg.mood;
-
-        let hairSvg = "";
-        if (cfg.hair === "waves") {
-          hairSvg =
-            '<path d="M31 46 C31 20, 89 20, 89 46 C84 35, 74 32, 60 32 C46 32, 36 35, 31 46 Z" fill="#0f172a"/>' +
-            '<path d="M38 32 Q46 27 54 32 M54 32 Q62 27 70 32 M70 32 Q77 28 83 33" stroke="#334155" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
-        } else if (cfg.hair === "fade") {
-          hairSvg =
-            '<path d="M34 45 C35 24, 85 24, 86 45 C78 35, 42 35, 34 45 Z" fill="#090d16"/>';
-        } else if (cfg.hair === "locs") {
-          hairSvg =
-            '<rect x="28" y="34" width="9" height="38" rx="4.5" fill="#1c1917"/>' +
-            '<rect x="83" y="34" width="9" height="38" rx="4.5" fill="#1c1917"/>' +
-            '<path d="M31 44 C31 19, 89 19, 89 44 Z" fill="#1c1917"/>';
-        } else {
-          hairSvg =
-            '<path d="M30 42 C32 20, 88 20, 90 42 Z" fill="#fbbf24"/>' +
-            '<rect x="27" y="39" width="66" height="6" rx="3" fill="#090d16"/>';
-        }
-
-        let eyesSvg = "";
-        if (cfg.mood === "wink") {
-          eyesSvg =
-            '<circle class="avatar-eye" cx="47.5" cy="54" r="3.6" fill="#090d16"/>' +
-            '<circle cx="48.5" cy="52.8" r="1.1" fill="#ffffff"/>' +
-            '<path d="M68 54 Q73 50 78 54" stroke="#090d16" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-        } else {
-          eyesSvg =
-            '<circle class="avatar-eye" cx="47.5" cy="54" r="3.6" fill="#090d16"/>' +
-            '<circle cx="48.5" cy="52.8" r="1.1" fill="#ffffff"/>' +
-            '<circle class="avatar-eye" cx="72.5" cy="54" r="3.6" fill="#090d16"/>' +
-            '<circle cx="73.5" cy="52.8" r="1.1" fill="#ffffff"/>';
-        }
-
-        let glassesSvg = "";
-        if (cfg.glasses === "frames") {
-          glassesSvg =
-            '<rect x="38" y="48" width="18" height="12" rx="3.5" fill="rgba(255,255,255,0.12)" stroke="#f8fafc" stroke-width="2.2"/>' +
-            '<rect x="64" y="48" width="18" height="12" rx="3.5" fill="rgba(255,255,255,0.12)" stroke="#f8fafc" stroke-width="2.2"/>' +
-            '<line x1="56" y1="53.5" x2="64" y2="53.5" stroke="#f8fafc" stroke-width="2.2"/>';
-        } else if (cfg.glasses === "shades") {
-          glassesSvg =
-            '<rect x="37" y="48" width="19" height="12" rx="3.5" fill="#07090e" stroke="#fbbf24" stroke-width="2"/>' +
-            '<rect x="64" y="48" width="19" height="12" rx="3.5" fill="#07090e" stroke="#fbbf24" stroke-width="2"/>' +
-            '<line x1="56" y1="53.5" x2="64" y2="53.5" stroke="#fbbf24" stroke-width="2"/>';
-        }
-
-        let mouthSvg = "";
-        if (cfg.mood === "smirk") {
-          mouthSvg = '<path d="M50 70 Q62 74 73 66" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>';
-        } else {
-          mouthSvg =
-            '<path d="M47 67 Q60 79 73 67 Z" fill="#ffffff"/>' +
-            '<path d="M47 67 Q60 79 73 67" stroke="#090d16" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
-        }
-
-        bigoBitmojiSvg.innerHTML =
-          '<path d="M22 116 C25 87, 95 87, 98 116 Z" fill="' + cfg.outfit + '"/>' +
-          '<path d="M48 89 L60 99 L72 89" fill="rgba(7,9,14,0.28)"/>' +
-          '<rect x="52" y="76" width="16" height="16" rx="6" fill="' + cfg.skin + '"/>' +
-          '<circle cx="33" cy="56" r="5" fill="' + cfg.skin + '"/>' +
-          '<circle cx="87" cy="56" r="5" fill="' + cfg.skin + '"/>' +
-          '<rect x="34" y="30" width="52" height="51" rx="23" fill="' + cfg.skin + '"/>' +
-          '<path d="M42 46 Q47.5 43 53 46" stroke="#090d16" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-          '<path d="M67 46 Q72.5 43 78 46" stroke="#090d16" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-          hairSvg +
-          eyesSvg +
-          glassesSvg +
-          mouthSvg;
-
-        const hairText = avHair.options[avHair.selectedIndex].text;
-        const moodText = avMood.options[avMood.selectedIndex].text;
-        bigoAvatarTag.textContent = hairText + " • " + moodText;
-
-        try {
-          localStorage.setItem(AVATAR_KEY, JSON.stringify(cfg));
-        } catch (e) {}
-      }
-
-      function readAvatarForm() {
-        return {
-          skin: avSkin.value,
-          hair: avHair.value,
-          outfit: avOutfit.value,
-          glasses: avGlasses.value,
-          mood: avMood.value
-        };
-      }
-
-      toggleStudioBtn.addEventListener("click", function () {
-        avatarStudio.classList.toggle("open");
-        toggleStudioBtn.textContent = avatarStudio.classList.contains("open") ? "Hide Studio" : "Customize Bigo";
-      });
-
-      [avSkin, avHair, avOutfit, avGlasses, avMood].forEach(function (el) {
-        el.addEventListener("change", function () {
-          renderBitmoji(readAvatarForm());
-        });
-      });
-
-      randAvatarBtn.addEventListener("click", function () {
-        const pick = function (sel) {
-          return sel.options[Math.floor(Math.random() * sel.options.length)].value;
-        };
-        renderBitmoji({
-          skin: pick(avSkin),
-          hair: pick(avHair),
-          outfit: pick(avOutfit),
-          glasses: pick(avGlasses),
-          mood: pick(avMood)
-        });
-      });
-
-      resetAvatarBtn.addEventListener("click", function () {
-        renderBitmoji(defaultAvatar);
-      });
-
-      try {
-        const savedAv = JSON.parse(localStorage.getItem(AVATAR_KEY) || "null");
-        renderBitmoji(savedAv ? Object.assign({}, defaultAvatar, savedAv) : defaultAvatar);
-      } catch (e) {
-        renderBitmoji(defaultAvatar);
-      }
-
-      const aiLog = document.getElementById("aiLog");
-      const aiForm = document.getElementById("aiForm");
-      const aiInput = document.getElementById("aiInput");
-      const aiWaLink = document.getElementById("aiWaLink");
-      const chips = document.querySelectorAll(".chip");
-
-      let lastTopic = null;
-      let turnIndex = 0;
-
-      function pickVariant(list) {
-        const chosen = list[turnIndex % list.length];
-        turnIndex += 1;
-        return chosen;
-      }
-
-      function solveMath(raw) {
-        const s = raw
-          .toLowerCase()
-          .replace(/^(what is|calculate|solve|find|evaluate|compute)\s+/i, "")
-          .replace(/\?/g, "")
-          .replace(/×/g, "*")
-          .replace(/÷/g, "/")
-          .replace(/\^/g, "**")
-          .trim();
-
-        const pctMatch = s.match(/^(\d+(?:\.\d+)?)\s*%\s*(?:of\s*)?(\d+(?:\.\d+)?)$/);
-        if (pctMatch) {
-          const pct = parseFloat(pctMatch[1]);
-          const num = parseFloat(pctMatch[2]);
-          return pct + "% of " + num + " is " + ((pct / 100) * num) + ".";
-        }
-
-        const eqMatch = s.match(/^([+-]?\d*\.?\d*)\s*\*?\s*x\s*([+-]\s*\d+\.?\d*)?\s*=\s*([+-]?\d+\.?\d*)$/);
-        if (eqMatch) {
-          const aStr = eqMatch[1];
-          const a = aStr === "" || aStr === "+" ? 1 : aStr === "-" ? -1 : parseFloat(aStr);
-          const b = eqMatch[2] ? parseFloat(eqMatch[2].replace(/\s+/g, "")) : 0;
-          const c = parseFloat(eqMatch[3]);
-          if (!Number.isNaN(a) && a !== 0 && !Number.isNaN(b) && !Number.isNaN(c)) {
-            return "x = " + ((c - b) / a) + " (subtract " + b + " from " + c + ", then divide by " + a + ").";
-          }
-        }
-
-        if (/^[0-9+\-*/().\s*]+$/.test(s) && /[0-9]/.test(s) && /[+\-*/]/.test(s)) {
-          try {
-            const val = Function('"use strict"; return (' + s + ");")();
-            if (typeof val === "number" && Number.isFinite(val)) {
-              return s + " = " + val + ".";
-            }
-          } catch (e) {}
-        }
-        return null;
-      }
-
-      function getBigoReply(rawText) {
-        const text = rawText.trim();
-        const q = text.toLowerCase();
-
-        if (/^(idk|i don'?t know|not sure|dunno|whatever|meh|nothing much|nothing)$/i.test(q)) {
-          if (lastTopic === "school") {
-            return pickVariant([
-              "Fair enough—no need to overthink it. Pick one small topic you have coming up and we can test a few quick practice questions together.",
-              "All good. Even 15 minutes on one past question or formula beats guessing in circles—want to try a quick math check?"
-            ]);
-          }
-          if (lastTopic === "bgs") {
-            return pickVariant([
-              "No pressure. If you're just browsing, check out the Web & Shop cards above or tap WhatsApp whenever you want to talk budget.",
-              "Totally fine. Whenever you have a rough idea or budget in mind for a site or shop item, we can work around your wallet."
-            ]);
-          }
-          return pickVariant([
-            "Fair enough—let's keep it light. Want to try a quick math check, talk study/school habits, or look at BGS Web & Shop?",
-            "All good, no rush. Tell me if you want help with schoolwork, quick math, or a web build—or hit one of the buttons above."
-          ]);
-        }
-
-        if (/^(ok|oky|okay|cool|bet|nice|alright|aight|yea|yeah|yep|sure|word)$/i.test(q)) {
-          return pickVariant([
-            "Bet. Where do you want to jump in next?",
-            "Cool—what are you leaning toward right now?"
-          ]);
-        }
-
-        if (/^(hi+|hyy+|hey+|yo+|sup|what'?s up|good morning|good afternoon|good evening|how are you|how u dey|how are u)/i.test(q)) {
-          lastTopic = "greeting";
-          return pickVariant([
-            "Hey! Doing good—what's on your mind today?",
-            "Yo! Ready whenever you are. Need help with school, math, or a web build?"
-          ]);
-        }
-
-        if (
-          q.includes("who created") ||
-          q.includes("who made") ||
-          q.includes("creator") ||
-          q.includes("who owns") ||
-          q.includes("built this") ||
-          q.includes("founder")
-        ) {
-          return "This was built by David Chuks-Adophy.";
-        }
-
-        const mathRes = solveMath(text);
-        if (mathRes) {
-          lastTopic = "math";
-          return mathRes + " Want to run another one?";
-        }
-
-        if (q.includes("math") || q.includes("algebra") || q.includes("equation") || q.includes("fraction") || q.includes("geometry") || q.includes("trig") || q.includes("calculus")) {
-          lastTopic = "math";
-          return "Drop the expression or equation here—like 3x - 6 = 9 or 48 / 6 + 9—and we'll solve it step by step.";
-        }
-
-        if (q.includes("school") || q.includes("study") || q.includes("exam") || q.includes("test") || q.includes("lecture") || q.includes("class") || q.includes("assignment") || q.includes("hostel") || q.includes("campus") || q.includes("gpa") || q.includes("cgpa")) {
-          lastTopic = "school";
-          return "Keep study blocks short and focused, test yourself with active questions instead of just re-reading, and protect your sleep so it actually sticks. Which course or habit are you focusing on?";
-        }
-
-        if (q.includes("web") || q.includes("shop") || q.includes("term") || q.includes("condition") || q.includes("address") || q.includes("upfront") || q.includes("price") || q.includes("negotiat") || q.includes("wallet") || q.includes("whatsapp") || q.includes("order")) {
-          lastTopic = "bgs";
-          return "Web builds are affordable and negotiable for your wallet, upfront payment starts the build, and shop orders need a delivery address. You can also message +234 707 685 3201 on WhatsApp.";
-        }
-
-        return pickVariant([
-          "Got you. If you want practical help with that, tell me what outcome you're aiming for—or switch to school tips, math, or BGS Web & Shop.",
-          "Makes sense. What specific part do you want to tackle first—school, math, or getting a web/shop build going?"
-        ]);
-      }
-
-      function appendBubble(who, text) {
-        const el = document.createElement("div");
-        el.className = "bubble " + (who === "user" ? "bubble-user" : "bubble-ai");
-        el.textContent = text;
-        aiLog.appendChild(el);
-        aiLog.scrollTop = aiLog.scrollHeight;
-      }
-
-      function askBigo(question) {
-        const clean = question.trim();
-        if (!clean) return;
-        appendBubble("user", clean);
-        const reply = getBigoReply(clean);
-        setTimeout(function () {
-          appendBubble("ai", reply);
-        }, 120);
-        aiWaLink.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hi BGS Company, I want to chat about: " + clean);
-      }
-
-      aiForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        askBigo(aiInput.value);
-        aiInput.value = "";
-        aiInput.focus();
-      });
-
-      chips.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          askBigo(btn.getAttribute("data-q") || btn.textContent);
-        });
-      });
-
-      const fbForm = document.getElementById("fbForm");
-      const fbName = document.getElementById("fbName");
-      const fbRating = document.getElementById("fbRating");
-      const fbText = document.getElementById("fbText");
-      const fbStatus = document.getElementById("fbStatus");
-      const fbList = document.getElementById("fbList");
-      const fbMailLink = document.getElementById("fbMailLink");
-      const FB_KEY = "bgs_feedback_items_v1";
-
-      function readFeedback() {
-        try {
-          return JSON.parse(localStorage.getItem(FB_KEY) || "[]");
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function writeFeedback(items) {
-        try {
-          localStorage.setItem(FB_KEY, JSON.stringify(items));
-        } catch (e) {}
-      }
-
-      function buildMailHref() {
-        const n = (fbName.value || "Visitor").trim();
-        const r = fbRating.value;
-        const t = (fbText.value || "").trim();
-        const subject = "BGS Company Feedback (" + r + ") from " + n;
-        const body = "To: " + TARGET_EMAIL + "\nFrom: " + n + "\nRating: " + r + "\n\n" + (t || "Sharing feedback.");
-        return "mailto:" + TARGET_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      }
-
-      function drawFeedback(items) {
-        fbList.innerHTML = "";
-        items.slice(0, 6).forEach(function (item) {
-          const row = document.createElement("div");
-          row.className = "fb-item";
-          const head = document.createElement("div");
-          const who = document.createElement("strong");
-          who.textContent = item.name || "Visitor";
-          const rate = document.createElement("span");
-          rate.textContent = item.rating || "";
-          head.appendChild(who);
-          head.appendChild(rate);
-          const body = document.createElement("p");
-          body.textContent = item.text;
-          row.appendChild(head);
-          row.appendChild(body);
-          fbList.appendChild(row);
-        });
-      }
-
-      [fbName, fbRating, fbText].forEach(function (el) {
-        el.addEventListener("input", function () {
-          fbMailLink.href = buildMailHref();
-        });
-        el.addEventListener("change", function () {
-          fbMailLink.href = buildMailHref();
-        });
-      });
-
-      fbForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const clean = fbText.value.trim();
-        if (!clean) return;
-        const next = [{
-          name: (fbName.value || "Visitor").trim(),
-          rating: fbRating.value,
-          text: clean
-        }].concat(readFeedback());
-        writeFeedback(next);
-        drawFeedback(next);
-        fbMailLink.href = buildMailHref();
-        fbText.value = "";
-        fbStatus.textContent = "Saved locally and prepared for " + TARGET_EMAIL + ".";
-      });
-
-      drawFeedback(readFeedback());
-      fbMailLink.href = buildMailHref();
-    })();
-  </script>
-</body>
-</html>
+    
