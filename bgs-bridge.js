@@ -1,4 +1,5 @@
-const BGS_API = "https://YOUR-RENDER-URL.onrender.com";
+const BGS_API = "https://bgs-unified-backend.onrender.com";
+
 
 export async function bgsCompanySignup(payload) {
   const res = await fetch(`${BGS_API}/api/company/signup`, {
